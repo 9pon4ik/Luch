@@ -1,0 +1,11 @@
+Russian acoustic model for Vosk, distributed by Alpha Cephei.
+Original name: vosk-model-small-ru-0.22
+License: Apache License 2.0 (see LICENSE-APACHE-2.0.txt)
+Model catalogue and license: https://alphacephei.com/vosk/models
+Download: https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip
+Published checksum: https://alphacephei.com/vosk/models/model-list.json
+Archive size: 46236750 bytes
+Published MD5 verified: d1759dc83eb8fd87850129afbd9f4b7b
+Archive SHA256: 961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4
+All ZIP entries passed the CRC check. The model contents are unchanged.
+The enclosing folder was renamed to model-ru; this note and license were added.

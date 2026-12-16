@@ -1,0 +1,21 @@
+﻿Сборка «Луч 2.0» для Windows x64
+
+Для установки зависимостей открой licenses\BUILD.txt. Используй папку Luch2 с исходными engine и model-ru для проверки и сборки. Пример для PowerShell из папки исходников, если исходная программа в D:\Apps\Luch2, а новый выпуск нужно поместить в D:\Builds\Luch2
+
+.\build.ps1 -Name Luch2 -RuntimeDir D:\Apps\Luch2 -OutDir D:\Builds -CheckOnly
+.\build.ps1 -Name Luch2 -RuntimeDir D:\Apps\Luch2 -OutDir D:\Builds
+
+Проверки
+
+Для тестов из папки исходников скопируй сюда же каталоги engine и model-ru из сборки. Веса локальных моделей хранятся отдельно, как указано в docs/guide.md. Для тестов интерфейса сначала закрой работающий экземпляр помощника.
+
+.\venv\Scripts\python.exe plan_test.py
+.\venv\Scripts\python.exe recipes_test.py
+.\venv\Scripts\python.exe test_sessions.py
+.\venv\Scripts\python.exe bridge_test.py
+.\venv\Scripts\python.exe speech-check.py
+.\venv\Scripts\python.exe barge_test.py
+
+Для речевых тестов нужен установленный русский голос Windows. Речь генерируется в памяти. Тесты интеграций с настоящими моделями запускаются отдельно. Параметр --local для bridge_test.py вызывает локальный Hermes, а --codex отправит тестовый пример в OpenAI с использованием квоты подключённого аккаунта. agents9_test.py проверяет два режима Hermes на локальной 9B. ai_test.py проверяет распознавание нарисованной кнопки.
+
+Сценарии desk_test.py и e2e2.py запускают тестовые окна и могут двигать мышь. Используй отдельный сеанс без посторонних окон. e2e2.py с параметрами --record --vision проверяет обучение и зрение. Активируй панель проверки. Когда откроется тренажёр и включится запись, нажми синюю и зелёную кнопки. Снимки тестовой панели записываются рядом со скриптом.

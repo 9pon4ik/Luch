@@ -1,0 +1,55 @@
+Луч · Сторонние компоненты
+
+Здесь собраны лицензии и сведения об источниках. Файл requirements.lock
+перечисляет версии пакетов Python, включая инструменты сборки. Тексты
+лицензий из пакетов лежат в каталоге packages. Некоторые зависимости
+нужны только при сборке и не входят в исполняемый файл.
+
+Интерфейс
+
+Qt, PySide6 Essentials и Shiboken6 версии 6.12.1 используются по GNU
+Lesser General Public License, версия 3. Авторы — The Qt Company Ltd.
+и участники проектов Qt и Qt for Python. См. LGPL-3.0.txt и GPL-3.0.txt.
+Библиотеки динамические и находятся в _internal. Их можно заменить
+совместимыми сборками. Разрешена обратная разработка для отладки
+изменений библиотек. Для повторной упаковки см. BUILD.txt.
+
+Исходники соответствующих версий
+https://code.qt.io/cgit/pyside/pyside-setup.git/?h=v6.12.1
+https://code.qt.io/cgit/qt/qtbase.git/?h=v6.12.1
+https://code.qt.io/cgit/qt/qtsvg.git/?h=v6.12.1
+https://download.qt.io/archive/qt/6.12/6.12.1/
+https://doc.qt.io/qtforpython-6/licenses.html
+
+Распознавание и озвучивание
+
+Vosk API 0.3.41 и vosk-model-small-ru-0.22 от Alpha Cephei. Лицензия
+Apache 2.0. См. Vosk-API.txt, Vosk-model-Apache-2.0.txt и сведения
+о скачанном архиве в Vosk-model-source.txt. Для озвучивания приложение
+обращается к голосам, установленным в Windows.
+https://github.com/alphacep/vosk-api
+https://alphacephei.com/vosk/models
+
+Для аудиоввода используется sounddevice с библиотеками PortAudio.
+См. packages\sounddevice и PortAudio.txt. В поставке Vosk есть
+библиотеки GCC и winpthreads. См. GPL-3.0.txt,
+GCC-runtime-exception.txt и winpthreads.txt.
+https://github.com/PortAudio/portaudio
+https://gcc.gnu.org/
+https://www.mingw-w64.org/
+
+Локальный вывод модели
+
+llama.cpp и ggml, выпуск b13302 для Windows x64 Vulkan.
+См. llama.cpp-MIT.txt и LLVM-OpenMP.txt. Библиотеки и сервер взяты
+из официального архива без изменения. Веса моделей GGUF поставляются
+их авторами отдельно и не входят в дистрибутив приложения.
+https://github.com/ggml-org/llama.cpp/releases/tag/b13302
+https://github.com/ggml-org/llama.cpp/tree/b13302
+
+Среда выполнения
+
+CPython 3.12.10. См. Python-3.12.10.txt. Лицензия и специальное
+исключение для загрузчика PyInstaller приведены в packages\pyinstaller.
+https://www.python.org/downloads/release/python-31210/
+https://pyinstaller.org/

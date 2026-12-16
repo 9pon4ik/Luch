@@ -1,0 +1,46 @@
+﻿Повторная сборка «Луч» для Windows x64
+
+Для сборки нужны исходники, Python 3.12 x64, PowerShell и папки engine и
+model-ru с локальными компонентами. Проверенные версии перечислены в
+requirements.lock. Использовался CPython 3.12.10 и PyInstaller 6.22.3.
+
+1. Открой PowerShell в папке с build.ps1, src и licenses. Если окружение
+   venv отсутствует, создай его и установи зависимости из PyPI.
+
+   py -3.12 -m venv venv
+   .\venv\Scripts\python.exe -m pip install -r .\licenses\requirements.lock
+
+2. Используй папку распакованного приложения как источник данных.
+   Замени D:\Luch2 в примере на папку, где лежат engine и model-ru.
+
+   .\build.ps1 -RuntimeDir D:\Luch2 -OutDir D:\Builds -CheckOnly
+   .\build.ps1 -RuntimeDir D:\Luch2 -OutDir D:\Builds -Name Luch2
+
+   Если папки engine и model-ru уже лежат рядом с build.ps1, параметр
+   -RuntimeDir можно пропустить. По умолчанию результат записывается в
+   ..\outputs\Luch2 относительно build.ps1. Существующую папку с таким
+   именем сборщик не заменяет. Для новой сборки укажи другое имя или путь.
+
+3. Переноси каталог Luch2 целиком. В примере запуск выполняется из
+   D:\Builds\Luch2\Luch2.exe. Рабочие файлы PyInstaller остаются рядом
+   с build.ps1 в отдельном каталоге build- с уникальным идентификатором.
+
+Альтернативный источник данных
+
+Архивы можно скачать у разработчиков по адресам ниже. Проверь SHA-256
+командой Get-FileHash. Скопируй содержимое распакованного каталога каждой
+сборки в соответствующую папку. Проверяемые файлы перечислены в
+runtime-sha256.txt. Обязательные файлы лежат непосредственно в engine
+и в подпапках model-ru, без дополнительного уровня вложенности.
+
+engine
+https://github.com/ggml-org/llama.cpp/releases/download/b13302/llama-b13302-bin-win-vulkan-x64.zip
+SHA-256 a615a262f17b4a578a902ed1e285bbedc974095b6fa56a853fe6fdcdfa72b42d
+
+model-ru
+https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip
+SHA-256 961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4
+
+Модель для распознавания речи и файлы движка проверяются при каждой
+сборке. Веса языковой модели и визуального адаптера GGUF в комплект
+не входят. Путь к ним указан в src\brain.py.
